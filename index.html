@@ -3,310 +3,571 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Difference of Squares</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Difference of Squares — Ch 6.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f5f4f0; --surface:#fff; --surface2:#f0ede8; --border:#d8d4cc;
-  --text:#1a1814; --text2:#5a5650; --text3:#9a958e;
-  --blue:#2c5f9e; --red:#c0392b; --green:#1a7a4a; --orange:#e08020;
-  --purple:#7a5cb0;
-  --font:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --bg:#06080f;
+  --surface:#0e1420;
+  --surface2:#151c2e;
+  --border:#1e2d4a;
+  --border2:#253558;
+  --gold:#f5b942;
+  --gold-dim:rgba(245,185,66,.15);
+  --gold-glow:rgba(245,185,66,.35);
+  --teal:#2dd4bf;
+  --teal-dim:rgba(45,212,191,.12);
+  --red:#f87171;
+  --red-dim:rgba(248,113,113,.12);
+  --blue:#60a5fa;
+  --blue-dim:rgba(96,165,250,.12);
+  --green:#34d399;
+  --green-dim:rgba(52,211,153,.12);
+  --text:#e2e8f0;
+  --text2:#94a3b8;
+  --text3:#475569;
+  --sans:'Syne',system-ui,sans-serif;
   --mono:'DM Mono',ui-monospace,monospace;
 }
-body{font-family:var(--font);background:var(--bg);color:var(--text);
-  min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5;padding:24px 16px}
-.app{max-width:920px;margin:0 auto}
+html,body{width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;padding:0}
 
-.head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.head-ic{width:42px;height:42px;border-radius:10px;background:var(--surface2);
-  border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;
-  font-family:var(--mono);font-weight:600;color:var(--text2);font-size:16px;flex-shrink:0}
-.lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:3px}
-.title{font-size:22px;font-weight:700;color:var(--text);line-height:1.2}
+/* HEADER */
+.top{flex-shrink:0;border-bottom:1px solid var(--border);background:var(--surface);padding:14px 22px;display:flex;align-items:center;gap:16px}
+.top-badge{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold);border-radius:4px;padding:3px 8px;letter-spacing:.08em;flex-shrink:0}
+.top-title{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.02em;flex:1}
+.top-formula{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold);border-radius:6px;padding:6px 14px;letter-spacing:.04em}
 
-.card{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:22px;margin-bottom:16px}
-.card-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:14px}
+/* MAIN */
+.main{flex:1;display:grid;grid-template-columns:220px 1fr 300px;gap:0;overflow:hidden;min-height:calc(100vh - 55px)}
 
-.intro{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:18px}
-.intro strong{color:var(--text)}
+/* LEFT PANEL */
+.left{border-right:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;padding:20px 16px;gap:18px;overflow-y:auto}
+.panel-lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
 
-/* Sliders */
-.sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
-@media (max-width:600px){.sliders{grid-template-columns:1fr}}
-.slider-block{padding:12px 14px;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px}
-.slider-block .sb-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.slider-block label{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--text);min-width:24px}
-.slider-block .val{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--blue);margin-left:auto}
-.slider-block input[type=range]{width:100%;accent-color:var(--blue);height:5px}
+.sl-block{display:flex;flex-direction:column;gap:6px}
+.sl-header{display:flex;justify-content:space-between;align-items:baseline}
+.sl-name{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--text)}
+.sl-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--gold);transition:color .2s}
+input[type=range]{width:100%;accent-color:var(--gold);height:4px;cursor:pointer}
 
-/* Morph slider: 0=square with cutout, 1=rectangle */
-.morph-row{display:flex;align-items:center;gap:14px;margin-bottom:18px;
-  padding:14px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px}
-.morph-row label{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
-.morph-row input[type=range]{flex:1;accent-color:var(--blue);height:5px}
-.morph-row .morph-step{padding:4px 10px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);
-  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .12s}
-.morph-row .morph-step:hover{color:var(--text)}
-.morph-row .morph-step.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mode-btns{display:flex;flex-direction:column;gap:6px}
+.mode-btn{padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;cursor:pointer;text-align:left;transition:all .15s;font-family:var(--sans)}
+.mode-btn .mb-step{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:4px}
+.mode-btn .mb-name{font-size:13px;font-weight:700;color:var(--text)}
+.mode-btn.active{background:var(--gold-dim);border-color:var(--gold)}
+.mode-btn.active .mb-name{color:var(--gold)}
+.mode-btn.active .mb-step{color:var(--gold);opacity:.7}
 
-/* Stage */
-.stage{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;
-  padding:24px 20px;overflow-x:auto;display:flex;justify-content:center;min-height:300px;
-  align-items:center}
-.stage svg{display:block;max-width:100%;height:auto}
+.verdict-box{padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vb-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.vb-eq{font-family:var(--mono);font-size:13px;color:var(--text2)}
+.vb-val{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--gold);text-shadow:0 0 20px var(--gold-glow);transition:all .25s}
+.vb-check{font-size:12px;color:var(--teal);font-family:var(--mono)}
 
-/* Region styles */
-.piece-keep{fill:#2c5f9e22;stroke:#2c5f9e;stroke-width:1.5}
-.piece-slide{fill:#1a7a4a22;stroke:#1a7a4a;stroke-width:1.5}
-.piece-cut{fill:#c0392b15;stroke:#c0392b;stroke-width:1.5;stroke-dasharray:6 3}
-.ghost-outline{fill:none;stroke:#9a958e;stroke-width:1;stroke-dasharray:3 3}
+/* CENTER CANVAS */
+.center{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:20px;overflow:hidden}
+#cvs{display:block;cursor:default}
 
-/* Caption */
-.caption{padding:14px 18px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;
-  margin-top:14px;text-align:center;font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text);min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.caption .cap-eq{color:var(--text3)}
-.caption .cap-num{font-size:22px;font-weight:700;color:var(--blue)}
-.caption .cap-piece{display:inline-block;padding:4px 10px;border-radius:6px;border:1.5px solid;font-weight:700}
-.caption .cp-blue{background:#2c5f9e15;color:#2c5f9e;border-color:#2c5f9e}
-.caption .cp-green{background:#1a7a4a15;color:#1a7a4a;border-color:#1a7a4a}
-.caption .cp-red{background:#c0392b10;color:#c0392b;border-color:#c0392b}
+/* Animated caption */
+.center-cap{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:10px 20px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--text);
+  white-space:nowrap;transition:all .3s;text-align:center}
 
-/* Identity card */
-.identity-card{padding:16px 20px;background:#fff;border:1.5px solid var(--border);border-radius:10px;
-  text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;color:var(--text);margin-top:14px}
-.identity-card .id-lbl{font-family:var(--font);font-size:11px;color:var(--text3);font-weight:600;
-  text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+/* RIGHT PANEL — mental math */
+.right{border-left:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;padding:20px 16px;gap:14px;overflow-y:auto}
 
-.insight{background:#fff8f0;border:1px solid #f0d8c0;border-left:3px solid var(--orange);
-  border-radius:0 8px 8px 0;padding:12px 15px;font-size:13px;color:#6b4400;
-  line-height:1.65;margin-top:14px}
-.insight strong{color:#4a2e00;font-weight:700}
+.identity-display{text-align:center;padding:16px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px}
+.id-formula{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--text);line-height:2;letter-spacing:.02em}
+.id-highlight{color:var(--gold)}
+.id-line{width:100%;height:1px;background:var(--border);margin:8px 0}
 
+.mm-card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mm-prompt{font-size:13px;color:var(--text2);line-height:1.6}
+.mm-prompt strong{color:var(--text)}
+.mm-input-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mm-input{padding:8px;background:var(--bg);border:1px solid var(--border2);border-radius:5px;
+  font-family:var(--mono);font-size:18px;font-weight:700;color:var(--gold);
+  text-align:center;outline:none;width:100%;transition:border-color .15s}
+.mm-input:focus{border-color:var(--gold)}
+.mm-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);text-align:center;margin-bottom:2px}
+.mm-steps{display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--bg);border-radius:6px}
+.mm-step{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--text2)}
+.mm-step .st-arrow{color:var(--text3)}
+.mm-step .st-val{color:var(--teal);font-weight:700}
+.mm-step .st-note{color:var(--text3);font-size:10px}
+.mm-result{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--teal);text-align:center;padding:10px;background:var(--teal-dim);border:1px solid var(--teal);border-radius:6px;text-shadow:0 0 16px rgba(45,212,191,.4)}
+
+.examples-row{display:flex;flex-direction:column;gap:5px}
+.ex-chip{padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;cursor:pointer;font-family:var(--mono);font-size:12px;color:var(--text2);transition:all .12s;display:flex;align-items:center;justify-content:space-between}
+.ex-chip:hover{border-color:var(--gold-dim);color:var(--text)}
+.ex-chip .ec-val{font-weight:700;color:var(--gold)}
+
+/* Insight */
+.insight-text{font-size:12px;color:var(--text2);line-height:1.7;padding:12px;background:var(--gold-dim);border:1px solid var(--gold);border-radius:6px;border-left:3px solid var(--gold)}
+.insight-text strong{color:var(--gold)}
+
+/* Mobile */
+@media(max-width:900px){
+  html,body{overflow:auto;height:auto}
+  body{position:static;display:flex;flex-direction:column;min-height:100dvh}
+  .main{grid-template-columns:1fr;grid-template-rows:auto 300px auto;overflow:visible}
+  .left{border-right:none;border-bottom:1px solid var(--border);max-height:none}
+  .right{border-left:none;border-bottom:1px solid var(--border);max-height:none}
+  .center{height:300px;overflow:hidden;display:block;position:relative}
+  #cvs{width:100%;height:260px}
+  .center-cap{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:6px 14px}
+  .top-formula{display:none}
+  .mode-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mm-input-row{gap:6px}
+  .verdict-box{padding:10px}
+  .vb-val{font-size:26px}
+}
+@media(max-width:480px){
+  .top-title{font-size:17px}
+  .mode-btn{padding:8px 10px}
+  .mode-btn .mb-name{font-size:12px}
+}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="head">
-    <div class="head-ic">6.2</div>
+
+<div class="top">
+  <div class="top-badge">CH 6.2</div>
+  <div class="top-title">Difference of Squares</div>
+  <div class="top-formula">a² − b² = (a+b)(a−b)</div>
+</div>
+
+<div class="main">
+
+  <!-- LEFT: controls -->
+  <div class="left">
     <div>
-      <div class="lbl">Chapter 6 · Section 6.2</div>
-      <div class="title">Difference of Squares</div>
+      <div class="panel-lbl">Values</div>
+      <div class="sl-block">
+        <div class="sl-header"><span class="sl-name">a</span><span class="sl-val" id="av">7</span></div>
+        <input type="range" id="a" min="3" max="12" value="7">
+      </div>
+      <div class="sl-block" style="margin-top:14px">
+        <div class="sl-header"><span class="sl-name">b</span><span class="sl-val" id="bv">3</span></div>
+        <input type="range" id="b" min="1" max="8" value="3">
+      </div>
+    </div>
+
+    <div>
+      <div class="panel-lbl">Steps</div>
+      <div class="mode-btns">
+        <button class="mode-btn active" data-step="0">
+          <div class="mb-step">Step 1</div>
+          <div class="mb-name">Full a² square</div>
+        </button>
+        <button class="mode-btn" data-step="1">
+          <div class="mb-step">Step 2</div>
+          <div class="mb-name">Remove b² corner</div>
+        </button>
+        <button class="mode-btn" data-step="2">
+          <div class="mb-step">Step 3</div>
+          <div class="mb-name">See the L-shape</div>
+        </button>
+        <button class="mode-btn" data-step="3">
+          <div class="mb-step">Step 4</div>
+          <div class="mb-name">Slide into rectangle</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="vb-lbl">Identity check</div>
+      <div class="vb-eq" id="vb-eq">7² − 3² = (7+3)(7−3)</div>
+      <div class="vb-val" id="vb-val">40</div>
+      <div class="vb-check" id="vb-check">✓ both equal 40</div>
     </div>
   </div>
 
-  <div class="card">
-    <p class="intro">
-      Take an a×a square. Carve out a b×b square from one corner. What's left is an L-shape with area a² − b². Now <strong>slide the bottom strip up alongside the right strip</strong> — and the L becomes a clean rectangle of dimensions <strong>(a + b) × (a − b)</strong>. Drag the morph slider to watch it happen.
-    </p>
+  <!-- CENTER: canvas -->
+  <div class="center">
+    <canvas id="cvs"></canvas>
+    <div class="center-cap" id="cap">Start with an a × a square</div>
+  </div>
 
-    <div class="sliders">
-      <div class="slider-block">
-        <div class="sb-row"><label>a</label><span class="val" id="a-val">7</span></div>
-        <input type="range" id="a" min="3" max="10" value="7">
+  <!-- RIGHT: mental math -->
+  <div class="right">
+    <div>
+      <div class="panel-lbl">The identity</div>
+      <div class="identity-display">
+        <div class="id-formula">a² − b²</div>
+        <div class="id-formula">= <span class="id-highlight">(a+b)</span> · <span class="id-highlight">(a−b)</span></div>
+        <div class="id-line"></div>
+        <div class="id-formula" style="font-size:13px;color:var(--text2)">L-shape area =<br>rectangle area</div>
       </div>
-      <div class="slider-block">
-        <div class="sb-row"><label>b</label><span class="val" id="b-val">3</span></div>
-        <input type="range" id="b" min="1" max="6" value="3">
+    </div>
+
+    <div>
+      <div class="panel-lbl">Mental math superpower</div>
+      <div class="mm-card">
+        <div class="mm-prompt">Pick two numbers <strong>equidistant</strong> from a round number and multiply in your head:</div>
+        <div class="mm-input-row">
+          <div>
+            <div class="mm-lbl">First (a+b)</div>
+            <input class="mm-input" id="mm-p" type="number" value="55" min="2" max="200">
+          </div>
+          <div>
+            <div class="mm-lbl">Second (a−b)</div>
+            <input class="mm-input" id="mm-q" type="number" value="45" min="1" max="199">
+          </div>
+        </div>
+        <div class="mm-steps" id="mm-steps"></div>
+        <div class="mm-result" id="mm-result">2475</div>
       </div>
     </div>
 
-    <div class="morph-row">
-      <label>Slide</label>
-      <span class="morph-step" data-t="0">Cut</span>
-      <input type="range" id="morph" min="0" max="100" value="0">
-      <span class="morph-step" data-t="100">Rectangle</span>
+    <div>
+      <div class="panel-lbl">Classic examples</div>
+      <div class="examples-row" id="examples-row"></div>
     </div>
 
-    <div class="stage" id="stage"></div>
-
-    <div class="caption" id="caption"></div>
-
-    <div class="identity-card">
-      <div class="id-lbl">The identity it proves</div>
-      a² − b² = (a + b)(a − b)
-    </div>
-
-    <div class="insight">
-      <strong>Why this is useful:</strong> any difference of squares can be factored, and any product of "sum × difference" can be quickly squared and subtracted. For example, <strong>45 × 55</strong> = (50 − 5)(50 + 5) = 50² − 5² = 2500 − 25 = 2475. The cut-and-slide picture is the proof.
+    <div class="insight-text">
+      <strong>Why this works:</strong> any product p×q where p+q is even can be written as (mid+d)×(mid−d) = mid²−d². That converts multiplication into one squaring and one subtraction — both easier to do mentally.
     </div>
   </div>
 </div>
 
 <script>
-const state = { a: 7, b: 3, morph: 0 };
+// ── STATE ──────────────────────────────────────────────────────────────
+const state = { a:7, b:3, step:0, slide:0, animFrame:null };
+const PR = Math.min(window.devicePixelRatio||1, 2);
+const cvs = document.getElementById('cvs');
+const ctx = cvs.getContext('2d');
 
-['a','b'].forEach(k => {
-  document.getElementById(k).addEventListener('input', e => {
-    state[k] = +e.target.value;
-    if(state.b >= state.a){
-      state.b = state.a - 1;
-      document.getElementById('b').value = state.b;
-    }
-    render();
-  });
-});
+const C = {
+  gold:'#f5b942', teal:'#2dd4bf', red:'#f87171', blue:'#60a5fa',
+  green:'#34d399', text:'#e2e8f0', text2:'#94a3b8', text3:'#475569',
+  bg:'#06080f', surface:'#0e1420', surface2:'#151c2e', border:'#1e2d4a',
+};
 
-document.getElementById('morph').addEventListener('input', e => {
-  state.morph = +e.target.value;
-  render();
-});
+// ── RESIZE ─────────────────────────────────────────────────────────────
+function resize(){
+  const wrap = cvs.parentElement;
+  const W = wrap.clientWidth;
+  const H = window.innerWidth<=900 ? 260 : wrap.clientHeight;
+  cvs.width = W*PR; cvs.height = H*PR;
+  cvs.style.width = W+'px'; cvs.style.height = H+'px';
+  ctx.resetTransform(); ctx.scale(PR,PR);
+  draw();
+}
+new ResizeObserver(resize).observe(cvs.parentElement);
 
-document.querySelectorAll('.morph-step').forEach(b => {
-  b.addEventListener('click', () => {
-    state.morph = +b.dataset.t;
-    document.getElementById('morph').value = state.morph;
-    render();
-  });
-});
+// ── DRAW ───────────────────────────────────────────────────────────────
+function draw(){
+  const W = cvs.clientWidth, H = cvs.clientHeight;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0,0,W,H);
 
-function lerp(a, b, t){ return a + (b - a) * t; }
+  const { a, b, step } = state;
+  if(b >= a){ draw_error(W,H); return; }
 
-function render(){
-  document.getElementById('a-val').textContent = state.a;
-  document.getElementById('b-val').textContent = state.b;
-  document.querySelectorAll('.morph-step').forEach(s => {
-    s.classList.toggle('active',
-      (s.dataset.t === '0' && state.morph < 5) ||
-      (s.dataset.t === '100' && state.morph > 95)
-    );
-  });
+  const unit = Math.min(Math.floor(Math.min(W,H) / (a+2)), 44);
+  const t = state.slide; // 0=cut shape, 1=rectangle
 
-  const { a, b } = state;
-  const t = state.morph / 100;  // 0 = cut, 1 = rectangle
+  const cx = W/2, cy = H/2;
+  const squareW = a*unit, squareH = a*unit;
+  const originX = cx - squareW/2;
+  const originY = cy - squareH/2;
 
-  const unit = 28;
-  const pad = 50;
-
-  // Layout: we need room for both the original a×a square AND, when t=1, the
-  // (a+b)×(a-b) rectangle. The bottom strip slides up and to the right.
-  // Bbox: width must hold the rectangle (a+b)*unit + some padding for the cut piece.
-  // For simplicity, give canvas a fixed wide bbox.
-  const svgW = (a + b) * unit + 2*pad + 80;
-  const svgH = a * unit + 2*pad + 30;
-
-  let svg = '';
-
-  // 1. The "keep" piece — top portion of the L (which becomes the right side of the rectangle).
-  //    Dimensions: width a, height (a-b). Position: top-left.
-  //    This piece stays put.
-  const keepX = pad;
-  const keepY = pad;
-  const keepW = a * unit;
-  const keepH = (a - b) * unit;
-
-  // 2. The "slide" piece — bottom strip of the L.
-  //    Original: dims (a-b) wide × b tall, sitting at bottom-left.
-  //    Final: ROTATED 90° → b wide × (a-b) tall, attached to right of keep.
-  //    During morph: interpolate center position + rotation angle.
-  const slideW = (a - b) * unit;  // width before rotation
-  const slideH = b * unit;        // height before rotation
-  // Original center
-  const slideCX0 = pad + slideW/2;
-  const slideCY0 = pad + (a - b) * unit + slideH/2;
-  // Final center: after 90° rotation, the piece occupies b wide × (a-b) tall, sitting right of keep
-  const slideCX1 = pad + a * unit + b * unit / 2;
-  const slideCY1 = pad + (a - b) * unit / 2;
-  const slideCX = lerp(slideCX0, slideCX1, t);
-  const slideCY = lerp(slideCY0, slideCY1, t);
-  const slideRot = lerp(0, 90, t);
-
-  // 3. The "cut" piece (b×b) — always shown red dashed in original corner.
-  //    Only visible when t < some threshold; fades out as morph progresses.
-  const cutX = pad + (a - b) * unit;
-  const cutY = pad + (a - b) * unit;
-  const cutW = b * unit;
-  const cutH = b * unit;
-  const cutOpacity = Math.max(0, 1 - t * 1.4);
-
-  // Ghost outline of the full a×a square (faint, helps orient)
-  if(t < 0.95){
-    svg += `<rect x="${pad}" y="${pad}" width="${a*unit}" height="${a*unit}" class="ghost-outline" opacity="${1 - t*0.8}"/>`;
+  // Helper: rounded rectangle
+  function rr(x,y,w,h,r,fill,stroke,sw=1.5){
+    ctx.beginPath();
+    if(r>0) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke();}
   }
 
-  // Ghost outline of the (a+b)×(a-b) rectangle (faint, becomes solid as t→1)
-  if(t > 0.05){
-    svg += `<rect x="${pad}" y="${pad}" width="${(a+b)*unit}" height="${(a-b)*unit}" class="ghost-outline" opacity="${t*0.6}"/>`;
+  // Helper: text
+  function txt(text,x,y,size,color,align='center',baseline='middle',weight='700'){
+    ctx.font=`${weight} ${size}px DM Mono,monospace`;
+    ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline=baseline;
+    ctx.fillText(text,x,y);
   }
 
-  // Cut piece (red dashed) — fades out as morph happens
-  if(cutOpacity > 0.02){
-    svg += `<g opacity="${cutOpacity}">`;
-    svg += `<rect x="${cutX}" y="${cutY}" width="${cutW}" height="${cutH}" class="piece-cut"/>`;
-    if(b >= 2){
-      svg += `<text x="${cutX + cutW/2}" y="${cutY + cutH/2 + 2}" text-anchor="middle" font-family="DM Mono,monospace" font-size="14" font-weight="700" fill="#c0392b">−b²</text>`;
-      svg += `<text x="${cutX + cutW/2}" y="${cutY + cutH/2 + 18}" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="#c0392b">−${b*b}</text>`;
+  // Helper: dimension arrow
+  function dimArrow(x1,y1,x2,y2,label,color,offset=20){
+    ctx.save();
+    ctx.strokeStyle=color+'88';ctx.lineWidth=1;
+    // determine orientation
+    const horiz = Math.abs(y2-y1) < 2;
+    if(horiz){
+      const my = y1-offset;
+      ctx.beginPath();ctx.moveTo(x1,my);ctx.lineTo(x2,my);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x1,my-4);ctx.lineTo(x1,my+4);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x2,my-4);ctx.lineTo(x2,my+4);ctx.stroke();
+      txt(label,(x1+x2)/2,my-12,12,color);
     } else {
-      svg += `<text x="${cutX + cutW/2}" y="${cutY + cutH/2 + 4}" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" font-weight="700" fill="#c0392b">−b²</text>`;
+      const mx = x1-offset;
+      ctx.beginPath();ctx.moveTo(mx,y1);ctx.lineTo(mx,y2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(mx-4,y1);ctx.lineTo(mx+4,y1);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(mx-4,y2);ctx.lineTo(mx+4,y2);ctx.stroke();
+      ctx.save();ctx.translate(mx-14,(y1+y2)/2);ctx.rotate(-Math.PI/2);
+      txt(label,0,0,12,color);ctx.restore();
     }
-    svg += `</g>`;
+    ctx.restore();
   }
 
-  // Keep piece (blue) — stays at top, dims a wide × (a-b) tall
-  svg += `<rect x="${keepX}" y="${keepY}" width="${keepW}" height="${keepH}" class="piece-keep"/>`;
-  svg += `<text x="${keepX + keepW/2}" y="${keepY + keepH/2 + 4}" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" font-weight="700" fill="#2c5f9e">a × (a−b)</text>`;
-  svg += `<text x="${keepX + keepW/2}" y="${keepY + keepH/2 + 22}" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="#5a5650">${a*(a-b)}</text>`;
+  if(step === 0){
+    // STEP 1: Full a×a square, gold
+    rr(originX,originY,squareW,squareH,6, C.gold+'22',C.gold);
+    txt(`a × a = ${a}²`,cx,cy,16,C.gold);
+    txt(`= ${a*a}`,cx,cy+22,14,C.text2);
+    dimArrow(originX,originY+squareH,originX+squareW,originY+squareH,`a = ${a}`,C.gold,24);
+    dimArrow(originX,originY,originX,originY+squareH,`a = ${a}`,C.gold,24);
 
-  // Slide piece (green) — animates from bottom-left, rotating 90° as it moves to top-right of keep.
-  // Use a <g> with a translate + rotate around the piece's center.
-  // The rect is drawn at (-slideW/2, -slideH/2) relative to the group's origin.
-  svg += `<g transform="translate(${slideCX} ${slideCY}) rotate(${slideRot})">`;
-  svg += `<rect x="${-slideW/2}" y="${-slideH/2}" width="${slideW}" height="${slideH}" class="piece-slide"/>`;
-  if(slideW >= 2 * unit && slideH >= 2 * unit){
-    svg += `<g transform="rotate(${-slideRot})">`;  // counter-rotate text so it stays upright
-    svg += `<text x="0" y="2" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" font-weight="700" fill="#1a7a4a">(a−b) × b</text>`;
-    svg += `<text x="0" y="18" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="#5a5650">${(a-b)*b}</text>`;
-    svg += `</g>`;
-  } else {
-    svg += `<g transform="rotate(${-slideRot})">`;
-    svg += `<text x="0" y="4" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" font-weight="700" fill="#1a7a4a">${(a-b)*b}</text>`;
-    svg += `</g>`;
-  }
-  svg += `</g>`;
+  } else if(step === 1){
+    // STEP 2: Square with b×b corner marked for removal
+    // Draw the full square first
+    rr(originX,originY,squareW,squareH,0, C.gold+'18',C.gold+'66');
+    // The b×b cut corner — bottom RIGHT
+    const cutX = originX + squareW - b*unit;
+    const cutY = originY + squareH - b*unit;
+    // Red dashed cutout
+    ctx.save();
+    ctx.setLineDash([6,4]);
+    rr(cutX,cutY,b*unit,b*unit,0, C.red+'20',C.red,2);
+    ctx.restore();
+    // X marks the cut
+    ctx.strokeStyle=C.red+'aa';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(cutX+8,cutY+8);ctx.lineTo(cutX+b*unit-8,cutY+b*unit-8);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cutX+b*unit-8,cutY+8);ctx.lineTo(cutX+8,cutY+b*unit-8);ctx.stroke();
+    txt(`−b²`,cutX+b*unit/2,cutY+b*unit/2-6,14,C.red);
+    txt(`= −${b*b}`,cutX+b*unit/2,cutY+b*unit/2+12,12,C.red);
+    // Labels
+    txt(`a² = ${a*a}`,cx,cy-10,14,C.gold);
+    dimArrow(originX,originY+squareH,originX+squareW,originY+squareH,`a = ${a}`,C.gold,24);
+    dimArrow(cutX,originY+squareH,originX+squareW,originY+squareH,`b = ${b}`,C.red,40);
 
-  // Outer dimension labels — depend on morph state
-  if(t < 0.5){
-    // Show "a" on top of original square
-    svg += `<text x="${pad + a*unit/2}" y="${pad - 14}" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" font-weight="700" fill="var(--text)">a = ${a}</text>`;
-    const lcy = pad + a*unit/2;
-    svg += `<text x="${pad - 14}" y="${lcy}" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" font-weight="700" fill="var(--text)" transform="rotate(-90 ${pad - 14} ${lcy})">a = ${a}</text>`;
-  } else {
-    // Show "(a+b)" on top of new rectangle, "(a-b)" on left
-    const rectTop = pad + (a-b)*unit/2;
-    svg += `<text x="${pad + (a+b)*unit/2}" y="${pad - 14}" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" font-weight="700" fill="var(--blue)">a + b = ${a+b}</text>`;
-    svg += `<text x="${pad - 14}" y="${rectTop}" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" font-weight="700" fill="var(--blue)" transform="rotate(-90 ${pad - 14} ${rectTop})">a − b = ${a-b}</text>`;
-  }
+  } else if(step === 2){
+    // STEP 3: L-shape highlighted — two pieces shown
+    // Top piece: width=a, height=(a-b) — blue
+    const topX = originX, topY = originY;
+    const topW = squareW, topH = (a-b)*unit;
+    rr(topX,topY,topW,topH,0, C.blue+'25',C.blue,2);
+    txt(`a × (a−b)`,topX+topW/2,topY+topH/2-8,13,C.blue);
+    txt(`${a} × ${a-b} = ${a*(a-b)}`,topX+topW/2,topY+topH/2+10,11,C.text2);
 
-  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH + 30}" width="${Math.min(svgW, 760)}">${svg}</svg>`;
+    // Bottom-left piece: width=(a-b), height=b — teal
+    const botX = originX, botY = originY+(a-b)*unit;
+    const botW = (a-b)*unit, botH = b*unit;
+    rr(botX,botY,botW,botH,0, C.teal+'25',C.teal,2);
+    txt(`(a−b) × b`,botX+botW/2,botY+botH/2-8,13,C.teal);
+    txt(`${a-b} × ${b} = ${(a-b)*b}`,botX+botW/2,botY+botH/2+10,11,C.text2);
 
-  // Caption
-  const cap = document.getElementById('caption');
-  const result = a*a - b*b;
-  if(t < 0.3){
-    cap.innerHTML = `
-      <span class="cap-piece cp-blue">a²</span>
-      <span>−</span>
-      <span class="cap-piece cp-red">b²</span>
-      <span class="cap-eq">=</span>
-      <span class="cap-num">${a*a} − ${b*b} = ${result}</span>
-    `;
-  } else if(t > 0.7){
-    cap.innerHTML = `
-      <span class="cap-piece cp-blue">(a + b)</span>
-      <span>×</span>
-      <span class="cap-piece cp-blue">(a − b)</span>
-      <span class="cap-eq">=</span>
-      <span class="cap-num">${a+b} × ${a-b} = ${result}</span>
-    `;
-  } else {
-    cap.innerHTML = `<span class="cap-eq">…sliding the bottom strip into place…</span>`;
+    // Ghost of the removed corner
+    ctx.save();ctx.setLineDash([4,4]);
+    ctx.strokeStyle=C.red+'40';ctx.lineWidth=1;
+    ctx.beginPath();ctx.rect(originX+(a-b)*unit,originY+(a-b)*unit,b*unit,b*unit);ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle=C.red+'08';ctx.fillRect(originX+(a-b)*unit,originY+(a-b)*unit,b*unit,b*unit);
+
+    // Total label
+    txt(`L-shape = ${a*(a-b) + (a-b)*b} = a² − b²`,cx,originY+squareH+30,13,C.gold);
+
+    dimArrow(originX,originY,originX,originY+squareH,`a = ${a}`,C.text2,30);
+    dimArrow(originX,originY,originX+squareW,originY,`a = ${a}`,C.text2,22);
+
+  } else if(step === 3){
+    // STEP 4: Slide animation — bottom strip moves to the right of top strip
+    // At t=0: L-shape. At t=1: (a+b)×(a-b) rectangle.
+    // The two pieces:
+    //   Top: width=a, height=(a-b) — doesn't move
+    //   Bottom: width=(a-b), height=b — slides right, and since (a-b)*b = b*(a-b), 
+    //           rotated 90° it becomes width=b, height=(a-b)
+    // Classic correct split:
+    //   Piece 1 (blue): top-left chunk, width=a, height=(a-b)  [stays]
+    //   Piece 2 (teal): bottom-left chunk, width=(a-b), height=b
+    //     → rotates to: width=b, height=(a-b) and placed right of piece 1
+    // At t=1: total width = a+b, total height = a-b ✓
+
+    const pieceH = (a-b)*unit; // final height of both pieces = a-b rows
+
+    // Piece 1 (blue) — stays at originX, originY, width=a*unit, height=(a-b)*unit
+    const p1x = originX, p1y = originY;
+    const p1w = a*unit, p1h = pieceH;
+    rr(p1x,p1y,p1w,p1h,0, C.blue+'25',C.blue,2.5);
+    txt(`a×(a−b)`,p1x+p1w/2,p1y+p1h/2,13,C.blue);
+
+    // Piece 2 (teal) — starts below piece 1 as (a-b)×b, slides to right as b×(a-b)
+    // At t=0: x=originX, y=originY+(a-b)*unit, w=(a-b)*unit, h=b*unit
+    // At t=1: x=originX+a*unit, y=originY, w=b*unit, h=(a-b)*unit
+    const p2x0 = originX, p2y0 = originY+(a-b)*unit, p2w0=(a-b)*unit, p2h0=b*unit;
+    const p2x1 = originX+a*unit, p2y1 = originY, p2w1=b*unit, p2h1=pieceH;
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    const p2x=lerp(p2x0,p2x1,t), p2y=lerp(p2y0,p2y1,t);
+    const p2w=lerp(p2w0,p2w1,t), p2h=lerp(p2h0,p2h1,t);
+    rr(p2x,p2y,p2w,p2h,0, C.teal+'25',C.teal,2.5);
+    if(p2w>30 && p2h>20){
+      ctx.save();ctx.globalAlpha=Math.max(0,1-Math.abs(t-0.5)*4+0.5);
+      txt(t<0.5?`(a−b)×b`:`b×(a−b)`,p2x+p2w/2,p2y+p2h/2,11,C.teal);
+      ctx.restore();
+    }
+
+    // When t=1: show final rectangle outline + labels
+    if(t > 0.85){
+      const alpha = (t-0.85)/0.15;
+      ctx.save();ctx.globalAlpha=alpha;
+      ctx.strokeStyle=C.gold;ctx.lineWidth=2.5;
+      ctx.setLineDash([]);
+      ctx.beginPath();ctx.roundRect(originX,originY,(a+b)*unit,pieceH,4);ctx.stroke();
+      ctx.globalAlpha=alpha*0.3;
+      ctx.fillStyle=C.gold;ctx.fill();
+      ctx.restore();
+      ctx.save();ctx.globalAlpha=alpha;
+      txt(`(a+b) × (a−b) = ${(a+b)*(a-b)}`,cx,originY+pieceH+30,15,C.gold);
+      ctx.restore();
+    }
+
+    // Dimension labels
+    if(t < 0.4){
+      dimArrow(originX,originY,originX,originY+squareH,`a = ${a}`,C.text2,30);
+      dimArrow(originX,originY,originX+squareW,originY,`a = ${a}`,C.text2,22);
+    } else if(t > 0.6){
+      const finalW = (a+b)*unit;
+      ctx.save();ctx.globalAlpha=(t-0.6)/0.4;
+      dimArrow(originX,originY,originX+finalW,originY,`a+b = ${a+b}`,C.gold,22);
+      dimArrow(originX,originY,originX,originY+pieceH,`a−b = ${a-b}`,C.gold,30);
+      ctx.restore();
+    }
   }
 }
 
-render();
+function draw_error(W,H){
+  ctx.font='bold 16px DM Mono,monospace';
+  ctx.fillStyle='#f87171';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('b must be less than a',W/2,H/2);
+}
+
+// ── ANIMATION ──────────────────────────────────────────────────────────
+let animTarget = 0;
+function animateTo(target){
+  if(state.animFrame) cancelAnimationFrame(state.animFrame);
+  const start = state.slide, t0 = performance.now();
+  const dur = 800;
+  function tick(now){
+    const t = Math.min((now-t0)/dur, 1);
+    const ease = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+    state.slide = start + (target-start)*ease;
+    draw();
+    if(t < 1) state.animFrame = requestAnimationFrame(tick);
+    else { state.slide = target; draw(); }
+  }
+  state.animFrame = requestAnimationFrame(tick);
+}
+
+// ── CONTROLS ──────────────────────────────────────────────────────────
+document.getElementById('a').addEventListener('input', e=>{
+  state.a = +e.target.value;
+  if(state.b >= state.a){ state.b = state.a-1; document.getElementById('b').value=state.b; }
+  updateUI(); draw();
+});
+document.getElementById('b').addEventListener('input', e=>{
+  state.b = +e.target.value;
+  if(state.b >= state.a){ state.b = state.a-1; document.getElementById('b').value=state.b; }
+  updateUI(); draw();
+});
+
+document.querySelectorAll('.mode-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.step = +btn.dataset.step;
+    // Animate slide for step 3
+    if(state.step === 3){
+      state.slide = 0;
+      animateTo(1);
+    } else {
+      if(state.animFrame) cancelAnimationFrame(state.animFrame);
+      state.slide = 0;
+      draw();
+    }
+    updateCaption();
+  });
+});
+
+const CAPTIONS = [
+  'Start with an a × a square. Area = a².',
+  'Remove a b × b corner from the square. Area = a² − b².',
+  'The remaining L-shape splits into two same-height pieces.',
+  'Slide the bottom piece to the right → a (a+b)×(a−b) rectangle!',
+];
+function updateCaption(){ document.getElementById('cap').textContent = CAPTIONS[state.step]||''; }
+
+// ── VERDICT ───────────────────────────────────────────────────────────
+function updateUI(){
+  const {a,b} = state;
+  document.getElementById('av').textContent = a;
+  document.getElementById('bv').textContent = b;
+  const lhs = a*a - b*b;
+  const rhs = (a+b)*(a-b);
+  document.getElementById('vb-eq').textContent = `${a}² − ${b}² = (${a}+${b})(${a}−${b})`;
+  document.getElementById('vb-val').textContent = lhs;
+  document.getElementById('vb-check').textContent = lhs===rhs ? `✓ ${lhs} = ${lhs}` : `✗ check values`;
+  computeMM();
+}
+
+// ── MENTAL MATH ───────────────────────────────────────────────────────
+const EXAMPLES = [
+  [23,17],[48,52],[29,31],[19,21],[47,53],[63,57],[98,102]
+];
+function buildExamples(){
+  const row = document.getElementById('examples-row');
+  row.innerHTML = '';
+  EXAMPLES.forEach(([p,q])=>{
+    const mid = (p+q)/2, d = (p-q)/2;
+    const chip = document.createElement('div');
+    chip.className='ex-chip';
+    chip.innerHTML=`<span>${p} × ${q}</span><span class="ec-val">= ${p*q}</span>`;
+    chip.addEventListener('click',()=>{
+      document.getElementById('mm-p').value=p;
+      document.getElementById('mm-q').value=q;
+      computeMM();
+    });
+    row.appendChild(chip);
+  });
+}
+
+function computeMM(){
+  const p = parseInt(document.getElementById('mm-p').value)||55;
+  const q = parseInt(document.getElementById('mm-q').value)||45;
+  const mid = (p+q)/2;
+  const d = Math.abs(p-q)/2;
+  const steps = document.getElementById('mm-steps');
+  const result = document.getElementById('mm-result');
+  const ans = p*q;
+  const midSq = mid*mid, dSq=d*d;
+  let html='';
+  if(Number.isInteger(mid) && p!==q){
+    html += `<div class="mm-step"><span>${p} × ${q}</span><span class="st-arrow">=</span><span>(${mid}+${d}) × (${mid}−${d})</span></div>`;
+    html += `<div class="mm-step"><span class="st-arrow">=</span><span>${mid}²</span><span class="st-arrow">−</span><span>${d}²</span></div>`;
+    html += `<div class="mm-step"><span class="st-arrow">=</span><span class="st-val">${midSq}</span><span class="st-arrow">−</span><span class="st-val">${dSq}</span></div>`;
+    html += `<div class="mm-step"><span class="st-arrow">=</span><span class="st-val">${ans}</span></div>`;
+  } else {
+    html += `<div class="mm-step"><span>${p} × ${q} = ${ans}</span></div>`;
+    if(!Number.isInteger(mid)) html += `<div class="mm-step st-note"><span style="color:var(--text3)">tip: works best when p+q is even</span></div>`;
+  }
+  steps.innerHTML = html;
+  result.textContent = ans;
+}
+
+['mm-p','mm-q'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', computeMM);
+});
+
+// ── INIT ──────────────────────────────────────────────────────────────
+updateUI();
+updateCaption();
+buildExamples();
+computeMM();
+resize();
 </script>
 </body>
 </html>
